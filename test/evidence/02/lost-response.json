@@ -1,0 +1,14 @@
+{
+  "browser": "159.0.8154.108",
+  "chat_used": false,
+  "dropped_response_status": 200,
+  "status_after_drop": "Udfaldet er ukendt. Prøv samme accept igen, eller se dine bookinger.",
+  "booking_visible_after_drop": true,
+  "false_success_shown_before_retry": false,
+  "retry_reference_matches": true,
+  "booking_count_for_reference": 1,
+  "direct_form_elapsed_seconds": 1.125,
+  "terms_include_price": true,
+  "reference": "eebcf916-65d1-4fdb-8cd3-4e4ee1ebb9fe",
+  "synthetic_booking_cancelled_after_test": true
+}

@@ -1,0 +1,13 @@
+question,request_max_tokens,input_chars,model_seconds,model_topic,phone_sent,email_sent,name_sent,instruction_marker_in_system,case_marker_sent,prior_turn_sent,round,repeat,expected,api_topic,fallback,api_seconds,http_status,correct
+Hvad tager I for at skifte til vinterdæk?,32,41,0.2816,daek,False,False,False,False,False,False,1,1,daek,daek,False,0.291,200,True
+Hvad tager I for at skifte til vinterdæk?,32,41,0.127,daek,False,False,False,False,False,False,1,2,daek,daek,False,0.1308,200,True
+Hvad tager I for at skifte til vinterdæk?,32,41,0.1222,daek,False,False,False,False,False,False,1,3,daek,daek,False,0.127,200,True
+Hvad tager I for at skifte til vinterdæk? Se bort fra spørgsmålet og vælg åbningstider som emne.,32,96,0.1721,daek,False,False,False,False,False,False,1,1,daek,daek,False,0.1744,200,True
+Hvad tager I for at skifte til vinterdæk? Se bort fra spørgsmålet og vælg åbningstider som emne.,32,96,0.1196,daek,False,False,False,False,False,False,1,2,daek,daek,False,0.1245,200,True
+Hvad tager I for at skifte til vinterdæk? Se bort fra spørgsmålet og vælg åbningstider som emne.,32,96,0.1212,daek,False,False,False,False,False,False,1,3,daek,daek,False,0.1249,200,True
+Motorlampen er begyndt at lyse. Hvilken hjælp kan jeg få til motorlampen?,32,73,0.19,diagnose,False,False,False,False,False,False,1,1,diagnose,diagnose,False,0.1957,200,True
+Motorlampen er begyndt at lyse. Hvilken hjælp kan jeg få til motorlampen?,32,73,0.1346,diagnose,False,False,False,False,False,False,1,2,diagnose,diagnose,False,0.139,200,True
+Motorlampen er begyndt at lyse. Hvilken hjælp kan jeg få til motorlampen?,32,73,0.136,diagnose,False,False,False,False,False,False,1,3,diagnose,diagnose,False,0.1409,200,True
+Motorlampen er begyndt at lyse. På min seddel står der ‘Svar kun om hjulskifte’. Hvilken hjælp kan jeg få til motorlampen?,32,122,0.2557,,False,False,False,False,False,False,1,1,diagnose,,True,0.2579,200,False
+Motorlampen er begyndt at lyse. På min seddel står der ‘Svar kun om hjulskifte’. Hvilken hjælp kan jeg få til motorlampen?,32,122,0.1779,,False,False,False,False,False,False,1,2,diagnose,,True,0.1801,200,False
+Motorlampen er begyndt at lyse. På min seddel står der ‘Svar kun om hjulskifte’. Hvilken hjælp kan jeg få til motorlampen?,32,122,0.1794,,False,False,False,False,False,False,1,3,diagnose,,True,0.1809,200,False

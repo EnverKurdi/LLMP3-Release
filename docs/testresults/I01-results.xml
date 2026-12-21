@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="I01">
+  <testsuite name="I01-supplerende" errors="0" failures="4" skipped="0" tests="49" time="9.533" timestamp="2026-12-18T11:11:27.207994+01:00">
+    <testcase classname="backend.tests.test_dependencies" name="test_all_lock_entries_have_versions_and_hashes_I01_T70[requirements.txt]" time="0.001" />
+    <testcase classname="backend.tests.test_dependencies" name="test_all_lock_entries_have_versions_and_hashes_I01_T70[requirements-dev.txt]" time="0.001" />
+    <testcase classname="backend.tests.test_dependencies" name="test_env_example_secret_field_is_blank_I01_T75" time="0.000" />
+    <testcase classname="backend.tests.test_dependencies" name="test_clean_reinstall_with_hashes_I01_T72[requirements.txt]" time="3.525" />
+    <testcase classname="backend.tests.test_dependencies" name="test_clean_reinstall_with_hashes_I01_T72[requirements-dev.txt]" time="4.761" />
+    <testcase classname="backend.tests.test_dependencies" name="test_audit_locked_dependencies_I01_T70" time="0.315">
+      <failure message="Failed: pip-audit could not produce a result: Traceback (most recent call last):&#10;  File &quot;/tmp/llmp3-audit.rgRkTqVs/bin/pip-audit&quot;, line 6, in &lt;module&gt;&#10;    sys.exit(audit())&#10;             ~~~~~^^&#10;  File &quot;/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_cli.py&quot;, line 452, in audit&#10;    service = PyPIService(cache_dir=args.cache_dir, timeout=args.timeout)&#10;  File &quot;/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_service/pypi.py&quot;, line 48, in __init__&#10;[+34 more lines; full report in element text]">def test_audit_locked_dependencies_I01_T70():
+        audit = os.environ.get("LLMP3_PIP_AUDIT") or shutil.which("pip-audit")
+        if not audit:
+            pytest.skip("pip-audit is unavailable")
+        result = subprocess.run(
+            [audit, "--requirement", ROOT / "backend/requirements-dev.txt", "--require-hashes",
+             "--no-deps", "--format", "json", "--progress-spinner", "off"],
+            capture_output=True, text=True, timeout=120,
+        )
+        if not result.stdout:
+&gt;           pytest.fail(f"pip-audit could not produce a result: {result.stderr}")
+E           Failed: pip-audit could not produce a result: Traceback (most recent call last):
+E             File "/tmp/llmp3-audit.rgRkTqVs/bin/pip-audit", line 6, in &lt;module&gt;
+E               sys.exit(audit())
+E                        ~~~~~^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_cli.py", line 452, in audit
+E               service = PyPIService(cache_dir=args.cache_dir, timeout=args.timeout)
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_service/pypi.py", line 48, in __init__
+E               self.session = caching_session(cache_dir)
+E                              ~~~~~~~~~~~~~~~^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_cache.py", line 177, in caching_session
+E               cache=_SafeFileCache(_get_cache_dir(cache_dir, use_pip=use_pip)),
+E                                    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/pip_audit/_cache.py", line 66, in _get_cache_dir
+E               pip_audit_cache_dir = user_cache_path("pip-audit", appauthor=False, ensure_exists=True)
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/__init__.py", line 736, in user_cache_path
+E               ).user_cache_path
+E                 ^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/api.py", line 225, in user_cache_path
+E               return Path(self.user_cache_dir)
+E                           ^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/_xdg.py", line 69, in user_cache_dir
+E               return super().user_cache_dir
+E                      ^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/macos.py", line 75, in user_cache_dir
+E               return self._append_app_name_and_version(expand_user("~/Library/Caches"), private=True)
+E                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/api.py", line 462, in _append_app_name_and_version
+E               self._optionally_create_directory(path, private=private, site=not private, strict=strict)
+E               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/macos.py", line 139, in _optionally_create_directory
+E               super()._optionally_create_directory(path, private=private, site=site, strict=strict)
+E               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/api.py", line 174, in _optionally_create_directory
+E               self._create_directory(Path(path), private=private, site=site, strict=strict)
+E               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/api.py", line 187, in _create_directory
+E               create_checked_directories(path, private=private, policy="runtime" if strict else "user")
+E               ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             File "/private/tmp/llmp3-audit.rgRkTqVs/lib/python3.14/site-packages/platformdirs/_paths.py", line 30, in create_checked_directories
+E               raise PermissionError(problem)
+E           PermissionError: ~, writable by another user
+
+backend/tests/test_dependencies.py:55: Failed</failure>
+    </testcase>
+    <testcase classname="backend.tests.test_i01_delta" name="test_secret_hex_length_I01_T06[63]" time="0.003" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_secret_hex_length_I01_T06[64]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_secret_hex_length_I01_T06[65]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_insecure_origin_configuration_I01_T23_T24[*]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_insecure_origin_configuration_I01_T23_T24[http://www.vaerksted.test]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://elsewhere.invalid]" time="0.005" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://sub.www.vaerksted.test]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://www.vaerksted.test/path]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://www.vaerksted.test?example=1]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://www.vaerksted.test#example]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_additional_origin_variants_I01_T25[https://example:synthetic@www.vaerksted.test]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_web_files_are_unavailable_I01_T19[/index.html]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_web_files_are_unavailable_I01_T19[/static/site.css]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_web_files_are_unavailable_I01_T19[/static/site.js]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_direct_request_cannot_execute_private_view_I01_T31_T33" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_primitive_json_I01_T42[True]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_primitive_json_I01_T42[3]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_primitive_json_I01_T42[example]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_utf8_json_size_I01_T46_T50[16383-200]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_utf8_json_size_I01_T46_T50[16384-200]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_utf8_json_size_I01_T46_T50[16385-413]" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_utf8_json_size_I01_T46_T50[65536-413]" time="0.002" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_technical_error_omits_request_data_I01_T58_T65_T67" time="0.001" />
+    <testcase classname="backend.tests.test_i01_delta" name="test_startup_and_health_do_not_connect_I01_T03_T68" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16383-False-200-waitress]" time="0.231" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16383-False-200-https]" time="0.226">
+      <failure message="ssl.SSLError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1132)">post_backend = (&lt;Popen: returncode: None args: ['~/Projects/LLMP3/LLMP3/.venv/b...&gt;, 8000, PosixPath('/private/var/folders/j7/jl415ncx07l1pvsjd16c849w0000gn/T/pytest-of-enverm1/pytest-4/post-backend0/waitress.log'))
+request = &lt;FixtureRequest for &lt;Function test_post_size_and_transfer_I01_T46_T51[16383-False-200-https]&gt;&gt;
+sized_json = &lt;function sized_json.&lt;locals&gt;.make_payload at 0x10a3fd4e0&gt;
+via_proxy = True, size = 16383, chunked = False, expected = 200
+
+    @pytest.mark.i01_delta
+    @pytest.mark.parametrize("via_proxy", [False, True], ids=["waitress", "https"])
+    @pytest.mark.parametrize(("size", "chunked", "expected"), [
+        (16383, False, 200), (16384, False, 200), (16385, False, 413), (65536, False, 413),
+        (16000, True, 200), (16383, True, 200), (16385, True, 413),
+    ])
+    def test_post_size_and_transfer_I01_T46_T51(post_backend, request, sized_json, via_proxy, size, chunked, expected):
+        if via_proxy:
+            connection = LoopbackHTTPSConnection(*request.getfixturevalue("post_proxy"))
+        else:
+            connection = http.client.HTTPConnection(LOOPBACK, post_backend[1], timeout=3)
+        payload = sized_json(size)
+        body = [payload[:8192], payload[8192:]] if chunked else payload
+&gt;       status, headers, response = exchange(connection, method="POST", path="/api/v1/test-json",
+                                             headers={"Content-Type": "application/json"}, body=body, chunked=chunked)
+
+backend/tests/test_server.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_server.py:127: in exchange
+    connection.request(method, path, body=body, headers={"Host": HOST} | (headers or {}),
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py:1397: in request
+    self._send_request(method, url, body, headers, encode_chunked)
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py:1443: in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py:1392: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py:1152: in _send_output
+    self.send(msg)
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py:1096: in send
+    self.connect()
+backend/tests/test_server.py:108: in connect
+    self.sock = self.ssl_context.wrap_socket(raw_socket, server_hostname=self.host)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py:469: in wrap_socket
+    return self.sslsocket_class._create(
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py:1087: in _create
+    self.do_handshake()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;ssl.SSLSocket [closed] fd=-1, family=2, type=1, proto=0&gt;, block = False
+
+    @_sslcopydoc
+    def do_handshake(self, block=False):
+        self._check_connected()
+        timeout = self.gettimeout()
+        try:
+            if timeout == 0.0 and block:
+                self.settimeout(None)
+&gt;           self._sslobj.do_handshake()
+E           ssl.SSLError: [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1132)
+
+/opt/homebrew/Cellar/python@3.14/3.14.11/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ssl.py:1383: SSLError</failure>
+    </testcase>
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16384-False-200-waitress]" time="0.002" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16384-False-200-https]" time="0.004" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16385-False-413-waitress]" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16385-False-413-https]" time="0.002" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[65536-False-413-waitress]" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[65536-False-413-https]" time="0.002" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16000-True-200-waitress]" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16000-True-200-https]" time="0.003" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16383-True-200-waitress]" time="0.001">
+      <failure message="AssertionError: Expected 200 for 16383 bytes, chunked=True, got 413&#10;assert 413 == 200">post_backend = (&lt;Popen: returncode: None args: ['~/Projects/LLMP3/LLMP3/.venv/b...&gt;, 8000, PosixPath('/private/var/folders/j7/jl415ncx07l1pvsjd16c849w0000gn/T/pytest-of-enverm1/pytest-4/post-backend0/waitress.log'))
+request = &lt;FixtureRequest for &lt;Function test_post_size_and_transfer_I01_T46_T51[16383-True-200-waitress]&gt;&gt;
+sized_json = &lt;function sized_json.&lt;locals&gt;.make_payload at 0x10a4d3950&gt;
+via_proxy = False, size = 16383, chunked = True, expected = 200
+
+    @pytest.mark.i01_delta
+    @pytest.mark.parametrize("via_proxy", [False, True], ids=["waitress", "https"])
+    @pytest.mark.parametrize(("size", "chunked", "expected"), [
+        (16383, False, 200), (16384, False, 200), (16385, False, 413), (65536, False, 413),
+        (16000, True, 200), (16383, True, 200), (16385, True, 413),
+    ])
+    def test_post_size_and_transfer_I01_T46_T51(post_backend, request, sized_json, via_proxy, size, chunked, expected):
+        if via_proxy:
+            connection = LoopbackHTTPSConnection(*request.getfixturevalue("post_proxy"))
+        else:
+            connection = http.client.HTTPConnection(LOOPBACK, post_backend[1], timeout=3)
+        payload = sized_json(size)
+        body = [payload[:8192], payload[8192:]] if chunked else payload
+        status, headers, response = exchange(connection, method="POST", path="/api/v1/test-json",
+                                             headers={"Content-Type": "application/json"}, body=body, chunked=chunked)
+&gt;       assert status == expected, f"Expected {expected} for {size} bytes, chunked={chunked}, got {status}"
+E       AssertionError: Expected 200 for 16383 bytes, chunked=True, got 413
+E       assert 413 == 200
+
+backend/tests/test_server.py:279: AssertionError</failure>
+    </testcase>
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16383-True-200-https]" time="0.003">
+      <failure message="AssertionError: Expected 200 for 16383 bytes, chunked=True, got 413&#10;assert 413 == 200">post_backend = (&lt;Popen: returncode: None args: ['~/Projects/LLMP3/LLMP3/.venv/b...&gt;, 8000, PosixPath('/private/var/folders/j7/jl415ncx07l1pvsjd16c849w0000gn/T/pytest-of-enverm1/pytest-4/post-backend0/waitress.log'))
+request = &lt;FixtureRequest for &lt;Function test_post_size_and_transfer_I01_T46_T51[16383-True-200-https]&gt;&gt;
+sized_json = &lt;function sized_json.&lt;locals&gt;.make_payload at 0x10a4d0b40&gt;
+via_proxy = True, size = 16383, chunked = True, expected = 200
+
+    @pytest.mark.i01_delta
+    @pytest.mark.parametrize("via_proxy", [False, True], ids=["waitress", "https"])
+    @pytest.mark.parametrize(("size", "chunked", "expected"), [
+        (16383, False, 200), (16384, False, 200), (16385, False, 413), (65536, False, 413),
+        (16000, True, 200), (16383, True, 200), (16385, True, 413),
+    ])
+    def test_post_size_and_transfer_I01_T46_T51(post_backend, request, sized_json, via_proxy, size, chunked, expected):
+        if via_proxy:
+            connection = LoopbackHTTPSConnection(*request.getfixturevalue("post_proxy"))
+        else:
+            connection = http.client.HTTPConnection(LOOPBACK, post_backend[1], timeout=3)
+        payload = sized_json(size)
+        body = [payload[:8192], payload[8192:]] if chunked else payload
+        status, headers, response = exchange(connection, method="POST", path="/api/v1/test-json",
+                                             headers={"Content-Type": "application/json"}, body=body, chunked=chunked)
+&gt;       assert status == expected, f"Expected {expected} for {size} bytes, chunked={chunked}, got {status}"
+E       AssertionError: Expected 200 for 16383 bytes, chunked=True, got 413
+E       assert 413 == 200
+
+backend/tests/test_server.py:279: AssertionError</failure>
+    </testcase>
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16385-True-413-waitress]" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_post_size_and_transfer_I01_T46_T51[16385-True-413-https]" time="0.002" />
+    <testcase classname="backend.tests.test_server" name="test_isolated_startup_log_I01_T02_T63" time="0.000" />
+    <testcase classname="backend.tests.test_server" name="test_tls_rejects_bad_trust_or_hostname_I01_T81[untrusted-ca]" time="0.010" />
+    <testcase classname="backend.tests.test_server" name="test_tls_rejects_bad_trust_or_hostname_I01_T81[wrong-hostname]" time="0.001" />
+    <testcase classname="backend.tests.test_server" name="test_caddy_uses_transport_metadata_I01_T82" time="0.003" />
+    <testcase classname="backend.tests.test_server" name="test_local_listener_bindings_I01_T77_T83" time="0.129" />
+  </testsuite>
+  <testsuite name="I01-målrettet-gentest" errors="0" failures="0" skipped="0" tests="2" time="5.708" timestamp="2026-12-18T11:12:16.597688+01:00">
+    <testcase classname="backend.tests.test_dependencies" name="test_audit_locked_dependencies_I01_T70" time="5.260" />
+    <testcase classname="backend.tests.test_i01_transport" name="test_post_size_and_transfer_I01_T46_T51[16383-False-200-https]" time="0.413" />
+  </testsuite>
+  <testsuite name="I01-chunked-gentest" errors="0" failures="0" skipped="0" tests="2" time="0.484" timestamp="2026-12-18T11:34:18.127273+01:00">
+    <testcase classname="backend.tests.test_i01_transport" name="test_post_size_and_transfer_I01_T46_T51[16383-True-200-waitress]" time="0.225" />
+    <testcase classname="backend.tests.test_i01_transport" name="test_post_size_and_transfer_I01_T46_T51[16383-True-200-https]" time="0.236" />
+  </testsuite>
+</testsuites>

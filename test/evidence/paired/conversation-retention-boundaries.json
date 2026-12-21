@@ -1,0 +1,23 @@
+{
+  "proposal": {
+    "before_expiry": 1,
+    "at_expiry": 0
+  },
+  "session_expiry_seconds": 1800.0,
+  "session": {
+    "before_30m": 1,
+    "at_30m": 0
+  },
+  "booking_7d": {
+    "before": 1,
+    "active_booking_preserved": 1,
+    "at": 0,
+    "reservation_at": 0,
+    "work_order_at": 0,
+    "future_active_booking_at": 1
+  },
+  "events_30d": {
+    "before": 1,
+    "at": 0
+  }
+}

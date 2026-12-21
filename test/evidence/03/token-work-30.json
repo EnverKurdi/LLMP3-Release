@@ -1,0 +1,53 @@
+[
+  {
+    "question": "Hvad koster et hjulskifte?",
+    "request_max_tokens": 32,
+    "input_chars": 26,
+    "model_seconds": 0.184,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 26,
+    "repeat": 1,
+    "api_seconds": 0.1881,
+    "actual_output_tokens": "not exposed by adapter"
+  },
+  {
+    "question": "Hvad koster et hjulskifte?",
+    "request_max_tokens": 32,
+    "input_chars": 26,
+    "model_seconds": 0.1199,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 26,
+    "repeat": 2,
+    "api_seconds": 0.1233,
+    "actual_output_tokens": "not exposed by adapter"
+  },
+  {
+    "question": "Hvad koster et hjulskifte?",
+    "request_max_tokens": 32,
+    "input_chars": 26,
+    "model_seconds": 0.1249,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 26,
+    "repeat": 3,
+    "api_seconds": 0.1296,
+    "actual_output_tokens": "not exposed by adapter"
+  }
+]

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="0.961" timestamp="2026-12-20T11:47:35.483512+01:00" hostname="Enverm1s-MacBook-Pro.local"><testcase classname="test.src.test_security_controls" name="test_binding_lifecycle" time="0.630" /><testcase classname="test.src.test_security_controls" name="test_controlled_history_delivery" time="0.002"><failure message="AssertionError: synthetic history name reached adapter&#10;assert 'Test Example' not in '[{&quot;model&quot;: ...object&quot;}}}}]'&#10;  &#10;  'Test Example' is contained here:&#10;  ?           ^^^&#10;[+2 more lines; full report in element text]">E   AssertionError: synthetic history name reached adapter
+    assert 'Test Example' not in '[{"model": ...object"}}}}]'
+      
+      'Test Example' is contained here:
+      ?           ^^^
+        y name is Test Example\", \"svar\": \"Hello there\"}], \"kunde\": \"Hello\", \"grundlag\": \"public\"}"}], "response_format": {"type": "json_schema", "json_schema": {"name": "Reply", "strict": true, "schema": {"additionalProperties": false, "properties": {"message": {"title": "Message", "type": "string"}}, "required": ["message"], "title": "Reply", "type": "object"}}}}]
+      ?           ^^^^^^^^^^^^^^^</failure></testcase></testsuite></testsuites>

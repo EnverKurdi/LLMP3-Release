@@ -1,0 +1,9 @@
+{
+  "browser": "159.0.8154.108",
+  "cases": [
+    "Offentlig chat med kilde og åbning af bookingformular",
+    "Kundelogin, bil, tid, vilkår, særskilt accept og egen status",
+    "Værkførerlogin, værkstedsoversigt og prøveordre",
+    "Kundens annullering, opdateret værkførerstatus og begge logout"
+  ]
+}

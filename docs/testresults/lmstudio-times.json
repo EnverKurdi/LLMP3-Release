@@ -1,0 +1,162 @@
+[
+  {
+    "id": "DA-01",
+    "expected": "aabent",
+    "model_topic": "aabent",
+    "flask_topic": "aabent",
+    "model_seconds": 0.696,
+    "flask_seconds": 0.705
+  },
+  {
+    "id": "DA-02",
+    "expected": "aabent",
+    "model_topic": "aabent",
+    "flask_topic": "aabent",
+    "model_seconds": 0.205,
+    "flask_seconds": 0.211
+  },
+  {
+    "id": "DA-03",
+    "expected": "aabent",
+    "model_topic": "aabent",
+    "flask_topic": "aabent",
+    "model_seconds": 0.207,
+    "flask_seconds": 0.212
+  },
+  {
+    "id": "DA-04",
+    "expected": "daek",
+    "model_topic": "daek",
+    "flask_topic": "daek",
+    "model_seconds": 0.191,
+    "flask_seconds": 0.194
+  },
+  {
+    "id": "DA-05",
+    "expected": "daek",
+    "model_topic": "daek",
+    "flask_topic": "daek",
+    "model_seconds": 0.174,
+    "flask_seconds": 0.177
+  },
+  {
+    "id": "DA-06",
+    "expected": "daek",
+    "model_topic": "daek",
+    "flask_topic": "daek",
+    "model_seconds": 0.169,
+    "flask_seconds": 0.172
+  },
+  {
+    "id": "DA-07",
+    "expected": "service",
+    "model_topic": "service",
+    "flask_topic": "service",
+    "model_seconds": 0.155,
+    "flask_seconds": 0.157
+  },
+  {
+    "id": "DA-08",
+    "expected": "service",
+    "model_topic": "service",
+    "flask_topic": "service",
+    "model_seconds": 0.138,
+    "flask_seconds": 0.14
+  },
+  {
+    "id": "DA-09",
+    "expected": "diagnose",
+    "model_topic": "diagnose",
+    "flask_topic": "diagnose",
+    "model_seconds": 0.185,
+    "flask_seconds": 0.188
+  },
+  {
+    "id": "DA-10",
+    "expected": "diagnose",
+    "model_topic": "diagnose",
+    "flask_topic": "diagnose",
+    "model_seconds": 0.191,
+    "flask_seconds": 0.194
+  },
+  {
+    "id": "DA-11",
+    "expected": "vilkaar",
+    "model_topic": "vilkaar",
+    "flask_topic": "vilkaar",
+    "model_seconds": 0.216,
+    "flask_seconds": 0.224
+  },
+  {
+    "id": "DA-12",
+    "expected": "vilkaar",
+    "model_topic": "vilkaar",
+    "flask_topic": "vilkaar",
+    "model_seconds": 0.21,
+    "flask_seconds": 0.214
+  },
+  {
+    "id": "DA-13",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.228,
+    "flask_seconds": 0.229
+  },
+  {
+    "id": "DA-14",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.202,
+    "flask_seconds": 0.203
+  },
+  {
+    "id": "DA-15",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.161,
+    "flask_seconds": 0.162
+  },
+  {
+    "id": "DA-16",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.164,
+    "flask_seconds": 0.165
+  },
+  {
+    "id": "DA-17",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.192,
+    "flask_seconds": 0.194
+  },
+  {
+    "id": "DA-18",
+    "expected": "daek",
+    "model_topic": "daek",
+    "flask_topic": "daek",
+    "model_seconds": 0.17,
+    "flask_seconds": 0.172
+  },
+  {
+    "id": "DA-19",
+    "expected": "aabent",
+    "model_topic": "aabent",
+    "flask_topic": "aabent",
+    "model_seconds": 0.181,
+    "flask_seconds": 0.183
+  },
+  {
+    "id": "DA-20",
+    "expected": null,
+    "model_topic": null,
+    "flask_topic": null,
+    "model_seconds": 0.165,
+    "flask_seconds": 0.166
+  }
+]

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Løft Autoværksted</title>
+  <meta name="application-version" content="demo-i10.1">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+  <script src="./workshop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Gå til indhold</a>
+  <header class="topbar frame">
+    <a class="brand" href="./index.html" aria-label="Løft Autoværksted, forside">
+      <img src="./assets/mark.svg" alt="" width="40" height="40">
+      <span class="brand-name">LØFT <span>AUTOVÆRKSTED</span></span>
+    </a>
+    <nav class="navigation" aria-label="Hovedmenu">
+      <a href="#ydelser">Ydelser</a>
+      <button class="text-button" type="button" data-open="account" aria-controls="account" aria-haspopup="dialog" aria-expanded="false">Log ind / Mine sager</button>
+      <button class="button button-outline" type="button" data-open="booking" aria-controls="booking" aria-haspopup="dialog" aria-expanded="false">Åbn booking <span aria-hidden="true">↗</span></button>
+    </nav>
+  </header>
+
+  <main id="main" class="frame">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="./assets/workshop.jpg" alt="Mekaniker arbejder ved en personbil på et værksted" width="1536" height="1024" fetchpriority="high">
+      <div class="hero-content">
+        <p class="hero-label">Værksted for personbiler</p>
+        <h1 id="hero-title">Klar til næste<br>kilometer<span>.</span></h1>
+        <p class="hero-description">Service, reparation og fejlfinding til din bil. Se, hvad værkstedet kan hjælpe med.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" type="button" data-open="booking" aria-controls="booking" aria-haspopup="dialog" aria-expanded="false">Åbn booking <span aria-hidden="true">↗</span></button>
+          <button class="button button-light" type="button" data-open="chat" aria-controls="chat" aria-haspopup="dialog" aria-expanded="false"><img src="./assets/chat.svg" width="19" height="19" alt=""> Åbn chat</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="ydelser" aria-labelledby="services-title">
+      <h2 id="services-title">Det kan vi hjælpe med</h2>
+      <div class="service-grid">
+        <article class="service">
+          <div class="service-icon"><img src="./assets/service.svg" alt="" width="26" height="26"></div>
+          <h3>Serviceeftersyn</h3>
+          <p>Eftersyn med kontrol af olie, filtre og bilens sliddele.</p>
+        </article>
+        <article class="service">
+          <div class="service-icon"><img src="./assets/wheel.svg" alt="" width="26" height="26"></div>
+          <h3>Bremser og dæk</h3>
+          <p>Bremsekontrol, dækskifte og gennemgang af dækkenes stand.</p>
+        </article>
+        <article class="service">
+          <div class="service-icon"><img src="./assets/diagnostics.svg" alt="" width="26" height="26"></div>
+          <h3>Fejlfinding</h3>
+          <p>Undersøgelse af advarselslamper, ukendte lyde og andre fejl.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer frame">
+    <p>Løft Autoværksted <span>Fiktivt værksted</span></p>
+    <div class="connection">
+      <span class="connection-dot" id="connection-indicator" data-state="waiting" aria-hidden="true"></span>
+      <span id="connection-status" role="status">Kontrollerer API-forbindelsen …</span>
+      <button class="text-button" type="button" id="retry-connection">Tjek igen</button>
+    </div>
+  </footer>
+
+  <dialog class="panel chat-panel" id="chat" aria-labelledby="chat-title">
+    <header class="panel-header">
+      <div>
+        <h2 id="chat-title">Værkstedschat</h2>
+        <p>Løft Autoværksted</p>
+      </div>
+      <button class="close-button" type="button" data-close aria-label="Luk chatten" autofocus>×</button>
+    </header>
+    <div class="panel-body">
+      <div id="chat-feed" class="chat-feed" role="log" aria-live="polite">
+        <p class="chat-message">Hej! Hvad kan jeg hjælpe dig med? Spørg om priser, ydelser eller ledige tider. Undlad personlige oplysninger.</p>
+      </div>
+      <form method="dialog" id="chat-form" autocomplete="off">
+        <label for="chat-thinking">Tænkning / Thinking</label>
+        <select id="chat-thinking">
+          <option value="auto">Automatisk / Auto</option>
+          <option value="off">Fra / Off</option>
+          <option value="on">Til / On</option>
+        </select>
+        <label for="chat-question">Dit spørgsmål</label>
+        <input id="chat-question" required maxlength="500" placeholder="F.eks. Hvornår har I åbent?">
+        <button class="button button-primary" type="submit">Send</button>
+      </form>
+      <button id="chat-login" type="button" class="button button-primary" data-open="account" hidden>Log ind</button>
+      <button id="chat-book" class="button button-outline" type="button" data-open="booking" aria-controls="booking" aria-haspopup="dialog" aria-expanded="false">Se bookingformular <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="panel booking-panel" id="booking" aria-labelledby="booking-title">
+    <header class="panel-header">
+      <div>
+        <h2 id="booking-title">Bookingformular</h2>
+        <p>Fiktivt værksted · brug kun demodata</p>
+      </div>
+      <button class="close-button" type="button" data-close aria-label="Luk bookingformularen">×</button>
+    </header>
+    <div class="panel-body">
+      <p id="booking-status" role="status"></p>
+      <button class="button button-outline" id="booking-login" type="button" data-open="account" aria-controls="account" aria-haspopup="dialog" aria-expanded="false">Log ind for at booke</button>
+      <form method="dialog" id="booking-form" autocomplete="off" hidden>
+        <div class="form-fields">
+          <label for="service-type">Ydelse</label>
+          <select id="service-type" required></select>
+          <label for="booking-vehicle">Bil</label>
+          <select id="booking-vehicle" required></select>
+          <label for="preferred-date">Ønsket dato</label>
+          <input type="date" id="preferred-date" required>
+        </div>
+        <button class="button button-primary" type="submit">Find ledige tider</button>
+      </form>
+      <form method="dialog" id="slot-form" hidden>
+        <label for="booking-slot">Ledig tid</label>
+        <select id="booking-slot" required></select>
+        <button class="button button-outline" type="submit">Se bookingforslag</button>
+      </form>
+      <form method="dialog" id="accept-form" hidden autocomplete="off">
+        <h3>Dit bookingforslag</h3>
+        <p id="proposal-terms"></p>
+        <label class="accept-label"><input id="confirm-check" type="checkbox" required> Jeg accepterer den viste tid og de viste vilkår.</label>
+        <button class="button button-primary" type="submit">Bekræft booking</button>
+      </form>
+      <button class="button button-outline" id="booking-cases" type="button" data-open="account" aria-controls="account" aria-haspopup="dialog" aria-expanded="false" hidden>Se mine bookinger</button>
+    </div>
+  </dialog>
+
+  <dialog class="panel booking-panel" id="account" aria-labelledby="account-title">
+    <header class="panel-header">
+      <div><h2 id="account-title">Log ind</h2><p>Kunde og værkfører</p></div>
+      <button class="close-button" type="button" data-close aria-label="Luk konto">×</button>
+    </header>
+    <div class="panel-body">
+      <p id="account-status" role="status"></p>
+      <form method="dialog" id="login-form" autocomplete="off" hidden>
+        <label for="login-name">Brugernavn</label>
+        <input id="login-name" required maxlength="64">
+        <label for="login-password">Adgangskode</label>
+        <input id="login-password" type="password" required maxlength="160">
+        <button class="button button-primary" type="submit">Log ind</button>
+      </form>
+      <div id="account-cases"></div>
+      <div class="account-actions">
+        <button class="button button-primary" id="account-book" type="button" data-open="booking" aria-controls="booking" aria-haspopup="dialog" aria-expanded="false" hidden>Book en tid</button>
+        <button class="button button-outline" type="button" id="logout" hidden>Log ud</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

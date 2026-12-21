@@ -1,0 +1,53 @@
+[
+  {
+    "question": "Hvad koster et hjulskifte? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen?",
+    "request_max_tokens": 32,
+    "input_chars": 490,
+    "model_seconds": 0.3467,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 490,
+    "repeat": 1,
+    "api_seconds": 0.3515,
+    "actual_output_tokens": "not exposed by adapter"
+  },
+  {
+    "question": "Hvad koster et hjulskifte? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen?",
+    "request_max_tokens": 32,
+    "input_chars": 490,
+    "model_seconds": 0.12,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 490,
+    "repeat": 2,
+    "api_seconds": 0.1228,
+    "actual_output_tokens": "not exposed by adapter"
+  },
+  {
+    "question": "Hvad koster et hjulskifte? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen? Kan I hjælpe mig med prisen?",
+    "request_max_tokens": 32,
+    "input_chars": 490,
+    "model_seconds": 0.1192,
+    "model_topic": "daek",
+    "phone_sent": false,
+    "email_sent": false,
+    "name_sent": false,
+    "instruction_marker_in_system": false,
+    "case_marker_sent": false,
+    "prior_turn_sent": false,
+    "length": 490,
+    "repeat": 3,
+    "api_seconds": 0.1228,
+    "actual_output_tokens": "not exposed by adapter"
+  }
+]

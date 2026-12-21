@@ -1,0 +1,22 @@
+{
+  "zap_version": "2.17.1",
+  "mode": "safe",
+  "proxy_bind": "127.0.0.1:18080",
+  "context": "LLMP3-local",
+  "included_origins": [
+    "https://localhost:8443/.*",
+    "https://localhost:9443/.*"
+  ],
+  "browser_tls_validation_disabled": false,
+  "zap_root_trust_temporarily_added": true,
+  "direct_caddy_https_status": 200,
+  "proxied_caddy_https_status": 502,
+  "zap_upstream_tls_error": "internal_error",
+  "zap_http_history_messages": 2,
+  "passive_records_to_scan": 0,
+  "passive_alerts": 0,
+  "application_page_loaded_through_proxy": false,
+  "passive_dast_completed": false,
+  "active_scan_or_spider_started": false,
+  "interpretation": "TLS validation remained enabled. The proxy could not complete its upstream handshake to Caddy; no application scan result can be inferred. Temporary trust and tool files were removed after this attempt."
+}

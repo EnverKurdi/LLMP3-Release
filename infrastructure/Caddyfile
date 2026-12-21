@@ -1,0 +1,96 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	log {
+		level WARN
+		exclude http.log.access http.log.error
+	}
+}
+
+(api_transport) {
+	header_up -Forwarded
+	header_up -X-Forwarded-By
+	header_up -X-Forwarded-For
+	header_up -X-Forwarded-Host
+	header_up -X-Forwarded-Port
+
+	@too_large status 413
+	handle_response @too_large {
+		error 413
+	}
+}
+
+https://localhost:8443 {
+	bind 127.0.0.1 ::1
+	tls internal
+	root * ./frontend
+
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://localhost:9443; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	request_header -Cookie
+
+	@read method GET HEAD
+	handle @read {
+		file_server
+	}
+	handle {
+		header Allow "GET, HEAD"
+		respond 405
+	}
+}
+
+https://localhost:9443 {
+	bind 127.0.0.1 ::1
+	tls internal
+
+	request_body {
+		max_size 16384
+	}
+
+	@session_calls {
+		path /api/v1/auth/* /api/v1/customer/* /api/v1/foreman/*
+		header Origin https://localhost:8443
+	}
+	handle @session_calls {
+		reverse_proxy 127.0.0.1:8000 {
+			import api_transport
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up -Cookie
+			header_down -Set-Cookie
+			import api_transport
+		}
+	}
+
+	handle_errors {
+		header {
+			Content-Type application/problem+json
+			X-Content-Type-Options nosniff
+			Cache-Control no-store
+			Referrer-Policy no-referrer
+		}
+		@frontend {
+			path_regexp ^/api/v1/
+			expression `{http.request.header.Origin} == "https://localhost:8443"`
+		}
+		header @frontend {
+			Access-Control-Allow-Origin https://localhost:8443
+			Vary Origin
+		}
+		@session_error {
+			path /api/v1/auth/* /api/v1/customer/* /api/v1/foreman/*
+			header Origin https://localhost:8443
+		}
+		header @session_error Access-Control-Allow-Credentials true
+		@too_large expression `{err.status_code} == 413`
+		respond @too_large `{"type":"about:blank","title":"{err.status_text}","status":413,"detail":"Anmodningen er for stor.","code":"REQUEST_TOO_LARGE"}` 413
+		respond `{"type":"about:blank","title":"{err.status_text}","status":{err.status_code},"detail":"Anmodningen kunne ikke behandles.","code":"HTTP_ERROR"}` {err.status_code}
+	}
+}

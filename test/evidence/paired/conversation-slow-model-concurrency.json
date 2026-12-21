@@ -1,0 +1,10 @@
+{
+  "test": "fault-injected slow model / concurrent request",
+  "first_status": 200,
+  "first_fallback": "Jeg kan ikke give et sikkert svar på det her. Vælg en ydelse i bookingformularen, eller kontakt værkstedet for afklaring.",
+  "first_total_seconds": 4.006,
+  "second_status": 200,
+  "second_topic": null,
+  "second_fallback": "Jeg kan ikke give et sikkert svar på det her. Vælg en ydelse i bookingformularen, eller kontakt værkstedet for afklaring.",
+  "second_seconds": 0.0
+}

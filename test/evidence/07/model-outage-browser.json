@@ -1,0 +1,22 @@
+{
+  "browser": "159.0.8154.108",
+  "model_outage_simulated_by_process_suspend": true,
+  "chats": [
+    {
+      "http_status": 200,
+      "seconds": 3.513,
+      "topic": "aabent",
+      "fallback": null
+    },
+    {
+      "http_status": 200,
+      "seconds": 3.456,
+      "topic": null,
+      "fallback": "Jeg kan ikke give et sikkert svar på det her. Vælg en ydelse i bookingformularen, eller kontakt værkstedet for afklaring."
+    }
+  ],
+  "booking_succeeded": true,
+  "synthetic_booking_cancelled": true,
+  "model_process_resumed_after": true,
+  "model_response_after_resume": true
+}

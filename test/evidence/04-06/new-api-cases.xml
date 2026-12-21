@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="9.739" timestamp="2026-12-19T10:01:58.711991+01:00" hostname="Enverm1s-MacBook-Pro.local"><testcase classname="test.src.test_chapter10_api" name="test_T04_01_foreign_proposal_rejected_without_disclosure" time="0.697" /><testcase classname="test.src.test_chapter10_api" name="test_T04_02_foreign_cancel_keeps_booking_reservation_and_order" time="0.726" /><testcase classname="test.src.test_chapter10_api" name="test_T04_03_csrf_and_origin_gate_then_valid_accept" time="0.661" /><testcase classname="test.src.test_chapter10_api" name="test_T04_04_logout_idle_and_absolute_session_expiry" time="0.897" /><testcase classname="test.src.test_chapter10_api" name="test_T04_05_foreman_scope_and_idempotent_order" time="0.702" /><testcase classname="test.src.test_chapter10_api" name="test_T05_02_changed_price_and_proposal_version_are_rejected" time="0.558" /><testcase classname="test.src.test_chapter10_api" name="test_T05_02_expired_proposal_is_rejected" time="0.500" /><testcase classname="test.src.test_chapter10_api" name="test_T05_04_removed_capacity_and_adjacent_reservations" time="0.584" /><testcase classname="test.src.test_chapter10_api" name="test_T05_04_adjoining_bookings_do_not_overlap" time="0.618" /><testcase classname="test.src.test_chapter10_api" name="test_T05_04_cancel_and_work_order_race_leaves_no_active_order" time="0.721"><failure message="sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column &quot;reference&quot; does not exist&#10;LINE 1: ...ELECT cancelled_at IS NOT NULL FROM booking WHERE reference=...&#10;                                                             ^&#10;[SQL: SELECT cancelled_at IS NOT NULL FROM booking WHERE reference=%(ref)s]&#10;[SQL parameters hidden due to hide_parameters=True]&#10;(Background on this error at: https://sqlalche.me/e/21/f405)">.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UndefinedColumn: column "reference" does not exist
+E   LINE 1: ...ELECT cancelled_at IS NOT NULL FROM booking WHERE reference=...
+E                                                                ^
+
+The above exception was the direct cause of the following exception:
+test/src/test_chapter10_api.py:282: in test_T05_04_cancel_and_work_order_race_leaves_no_active_order
+    assert run(conn, "SELECT cancelled_at IS NOT NULL FROM booking WHERE reference=:ref", ref=ref).scalar_one()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/app/workshop/database.py:40: in run
+    return connection.execute(text(sql), params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1494: in execute
+    return meth(
+.venv/lib/python3.14/site-packages/sqlalchemy/sql/elements.py:534: in _execute_on_connection
+    return connection._execute_clauseelement(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1714: in _execute_clauseelement
+    ret = self._execute_context(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1868: in _execute_context
+    return self._exec_single_context(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1996: in _exec_single_context
+    self._handle_dbapi_exception(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:2351: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+    self.dialect.do_execute(
+.venv/lib/python3.14/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+    cursor.execute(statement, parameters)
+.venv/lib/python3.14/site-packages/psycopg/cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedColumn) column "reference" does not exist
+E   LINE 1: ...ELECT cancelled_at IS NOT NULL FROM booking WHERE reference=...
+E                                                                ^
+E   [SQL: SELECT cancelled_at IS NOT NULL FROM booking WHERE reference=%(ref)s]
+E   [SQL parameters hidden due to hide_parameters=True]
+E   (Background on this error at: https://sqlalche.me/e/21/f405)</failure></testcase><testcase classname="test.src.test_chapter10_api" name="test_T05_05_event_failure_rolls_back_booking_and_reservation" time="0.573" /><testcase classname="test.src.test_chapter10_api" name="test_T06_03_parameterized_login_and_unknown_service_lookup" time="0.595" /><testcase classname="test.src.test_chapter10_api" name="test_T06_04_json_syntax_shape_and_zero_model_calls" time="0.416" /><testcase classname="test.src.test_chapter10_api" name="test_T06_05_vehicle_identifiers_are_validated_and_not_enumerated" time="0.529" /><testcase classname="test.src.test_chapter10_api" name="test_T06_06_date_extra_fields_and_limits" time="0.514" /></testsuite></testsuites>

@@ -1,0 +1,15 @@
+{
+  "zap_version": "2.17.1",
+  "mode": "safe",
+  "scope_name": "LLMP3-local",
+  "scope_regexes": [
+    "https://localhost:8443/.*",
+    "https://localhost:9443/.*"
+  ],
+  "proxy_listener": "127.0.0.1:18080",
+  "http_messages": "0",
+  "passive_records_to_scan": "0",
+  "browser_proxied": false,
+  "passive_scan_completed": false,
+  "status": "PREFLIGHT ONLY; no application traffic sent; trust for ZAP root certificate not configured"
+}

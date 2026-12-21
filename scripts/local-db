@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+umask 077
+pgbin="$(brew --prefix postgresql@18)/bin"
+mode="${2:-demo}"
+case "$mode" in demo|test) ;; *) exit 2 ;; esac
+root="$PWD/.local-db"
+mkdir -p "$root"
+state="$root/$mode"
+data="$state/data"
+case "${1:-}" in
+  start)
+    mkdir -p "$state"
+    if [ ! -f "$data/PG_VERSION" ]; then
+      "$pgbin/initdb" -D "$data" --encoding=UTF8 --locale=C --auth-local=trust --auth-host=scram-sha-256
+      port=55432
+      [ "$mode" = demo ] || port=55433
+      cat >> "$data/postgresql.conf" <<EOF
+listen_addresses = '127.0.0.1'
+port = $port
+unix_socket_directories = '$state'
+unix_socket_permissions = 0700
+timezone = 'UTC'
+log_statement = 'none'
+log_min_error_statement = 'panic'
+log_parameter_max_length_on_error = 0
+EOF
+    fi
+    if ! "$pgbin/pg_ctl" -D "$data" status >/dev/null 2>&1; then
+      "$pgbin/pg_ctl" -D "$data" -l "$state/postgres.log" -w start
+    fi
+    .venv/bin/python -m backend.workshop_admin bootstrap "$mode"
+    ;;
+  stop) "$pgbin/pg_ctl" -D "$data" -m fast -w stop ;;
+  *) echo 'Brug scripts/local-db start|stop [demo|test]' >&2; exit 2 ;;
+esac
